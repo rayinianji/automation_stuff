@@ -2,3 +2,20 @@
 # tasks file for ping_node
 - name: Ping the managed node
   ansible.builtin.ping:
+
+- name: Copy shell scripts to managed node
+  copy:
+    src: "{{ item }}"
+    dest: /tmp/{{ item }}
+    mode: '0755'
+  loop:
+    - sample_test1.sh
+    - sample_test2.sh
+  register: copied_scripts
+
+- name: Execute updated shell scripts
+  shell: /tmp/{{ item.item }}
+  register: script_output
+  loop: "{{ copied_scripts.results }}"
+  when: item.changed  # Only run if the script was updated
+  ignore_errors: yes
