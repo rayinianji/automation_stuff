@@ -1,2 +1,4 @@
 ---
 # tasks file for ping_node
+- name: Ping the managed node
+  ansible.builtin.ping:
